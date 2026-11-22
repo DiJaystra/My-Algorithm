@@ -134,7 +134,10 @@ void dijkstra() {
     }
 }
 
-void ssp() {
+bool ssp() {
+    //跑SPFA建立势能数组，如果有负费用环，返回true
+    if(spfa()) return true;
+
     maxFlow=minCost=0;
 
     dijkstra();
@@ -159,6 +162,8 @@ void ssp() {
         }
         dijkstra();
     }
+
+    return false;
 }
 
 signed main() {
@@ -171,15 +176,18 @@ signed main() {
         //反向边的边容量为0，费用为-c
         addEdge(v,u,0,-c);
     }
-    
-    //跑SPFA建立势能数组，如果有负费用环，输出-1
-    if(s==t || spfa()) {
+
+    //源点汇点相同，输出-1
+    if(s==t) {
         cout<<"-1\n";
         return 0;
     }
 
-    //求最小费用最大流
-    ssp();
+    //求最小费用最大流，如有负费用环，输出-1
+    if(ssp()) {
+        cout<<"-1\n";
+        return 0;
+    }
 
     cout<<maxFlow<<' '<<minCost<<'\n';
     return 0;
