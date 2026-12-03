@@ -11,9 +11,9 @@ signed main() {
     while(1) {
         cout<<"test:"<<t<<'\n';
 
-        system("./data > data.in");
-        system("./std < data.in > std.out");
-        system("./solve < data.in > solve.out");
+        system("data > data.in");
+        system("std < data.in > std.out");
+        system("solve < data.in > solve.out");
         if(system("diff -b solve.out std.out")) {
             cout<<"WA:"<<t<<'\n';
             break;
